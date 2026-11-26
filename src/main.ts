@@ -57,7 +57,7 @@ const renderCocktails = () => {
       article.dataset.id = cocktail.id
       article.tabIndex = 0
       article.setAttribute('role', 'button')
-      article.setAttribute('aria-label', `Open ${cocktail.name} details`)
+      article.setAttribute('aria-label', `Open ${cocktail.name} cocktail details`)
 
       const imageWrap = document.createElement('div')
       imageWrap.className = 'card-image'
@@ -69,39 +69,51 @@ const renderCocktails = () => {
 
       const title = document.createElement('h3')
       title.textContent = cocktail.name
-
-      const tags = document.createElement('div')
-      tags.className = 'tags'
-      cocktail.profile.slice(0, 2).forEach((tag) => {
-        const span = document.createElement('span')
-        span.textContent = tag
-        tags.append(span)
-      })
-
-      if (cocktail.ingredients.length) {
-        const ingredients = document.createElement('p')
-        ingredients.textContent = cocktail.ingredients.slice(0, 3).join(' • ')
-        article.append(imageWrap, title, ingredients, tags)
-      } else {
-        article.append(imageWrap, title, tags)
-      }
+      imageWrap.append(title)
+      article.append(imageWrap)
       return article
     }),
   )
+
+  const cards = Array.from(track.querySelectorAll<HTMLElement>('.cocktail-card'))
+  const cloneCard = (card: HTMLElement) => {
+    const clone = card.cloneNode(true) as HTMLElement
+    clone.removeAttribute('role')
+    clone.removeAttribute('tabindex')
+    clone.removeAttribute('aria-label')
+    clone.setAttribute('aria-hidden', 'true')
+    return clone
+  }
+
+  if (cards.length) {
+    track.prepend(cloneCard(cards[cards.length - 1]))
+    track.append(cloneCard(cards[0]))
+    track.scrollLeft = cards[0].getBoundingClientRect().width
+  }
+
+  track.addEventListener('scrollend', () => {
+    const card = track.querySelector<HTMLElement>('.cocktail-card')
+    if (!card) return
+    const cardWidth = card.getBoundingClientRect().width
+    const index = Math.round(track.scrollLeft / cardWidth)
+    if (index === 0) {
+      track.scrollLeft = cards.length * cardWidth
+    } else if (index === cards.length + 1) {
+      track.scrollLeft = cardWidth
+    }
+  })
 }
 
-const rotate = (direction: number) => {
+const scrollCocktails = (direction: number) => {
   if (!track) return
-  if (direction > 0 && track.firstElementChild) {
-    track.append(track.firstElementChild)
-    return
-  }
-  if (track.lastElementChild) track.prepend(track.lastElementChild)
+  const card = track.querySelector<HTMLElement>('.cocktail-card')
+  if (!card) return
+  track.scrollBy({ left: direction * card.getBoundingClientRect().width, behavior: 'smooth' })
 }
 
 renderCocktails()
-prev?.addEventListener('click', () => rotate(-1))
-next?.addEventListener('click', () => rotate(1))
+prev?.addEventListener('click', () => scrollCocktails(-1))
+next?.addEventListener('click', () => scrollCocktails(1))
 
 const cocktails = cocktailData.signatureCocktails
 const banner = document.querySelector<HTMLElement>('[data-banner]')

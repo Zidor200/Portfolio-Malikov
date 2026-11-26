@@ -408,18 +408,23 @@ ul {
 }
 
 .cocktail-track {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  display: flex;
+  overflow-x: auto;
+  padding-inline: 20%;
+  scrollbar-width: none;
+  scroll-padding-inline: 20%;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
 }
 
-.cocktail-track > .cocktail-card:nth-child(n + 5) {
+.cocktail-track::-webkit-scrollbar {
   display: none;
 }
 
 .cocktail-card {
+  flex: 0 0 100%;
   cursor: pointer;
-  text-align: left;
+  scroll-snap-align: center;
 }
 
 .cocktail-card:focus-visible {
@@ -428,21 +433,29 @@ ul {
 }
 
 .cocktail-card h3 {
-  margin: 16px 0 8px;
-  color: var(--gold);
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  max-width: calc(100% - 24px);
+  margin: 0;
+  padding: 10px 18px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
   font-family: var(--serif);
-  font-size: 18px;
+  font-size: clamp(11px, 1.3vw, 16px);
   font-weight: 500;
   letter-spacing: 0.06em;
-}
-
-.cocktail-card p {
-  color: #e8e8e8;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  text-align: center;
+  text-overflow: ellipsis;
+  transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .card-image {
+  position: relative;
   overflow: hidden;
   aspect-ratio: 1;
   background: #111;
@@ -460,24 +473,9 @@ ul {
   transform: scale(1.04);
 }
 
-.tags {
-  display: flex;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.tags span {
-  padding: 5px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: 999px;
-  color: #ddd;
-  font-size: 10px;
-  letter-spacing: 0.04em;
-}
-
 .carousel-btn {
   position: absolute;
-  top: 28%;
+  top: 50%;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -486,6 +484,7 @@ ul {
   border: 1px solid rgba(255, 255, 255, 0.35);
   border-radius: 50%;
   color: #fff;
+  transform: translateY(-50%);
 }
 
 .carousel-btn:hover {
@@ -494,11 +493,11 @@ ul {
 }
 
 .carousel-btn.prev {
-  left: -52px;
+  left: 8px;
 }
 
 .carousel-btn.next {
-  right: -52px;
+  right: 8px;
 }
 
 body.banner-open {
@@ -1132,11 +1131,11 @@ body.banner-open {
   }
 
   .carousel-btn.prev {
-    left: -18px;
+    left: 8px;
   }
 
   .carousel-btn.next {
-    right: -18px;
+    right: 8px;
   }
 
   .about-grid {
@@ -1211,14 +1210,6 @@ body.banner-open {
 
   .hero-copy {
     max-width: 480px;
-  }
-
-  .cocktail-track {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .cocktail-track > .cocktail-card:nth-child(n + 3) {
-    display: none;
   }
 
   .about-grid,
@@ -1383,35 +1374,11 @@ body.banner-open {
   }
 
   .carousel {
-    margin-right: calc(var(--pad) * -1);
+    margin-inline: calc(var(--pad) * -1);
   }
 
   .carousel-btn {
     display: none;
-  }
-
-  .cocktail-track {
-    display: flex;
-    gap: 14px;
-    overflow-x: auto;
-    padding-right: var(--pad);
-    scroll-snap-type: x mandatory;
-    scroll-padding-left: 0;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-  }
-
-  .cocktail-track > .cocktail-card:nth-child(n + 3) {
-    display: block;
-  }
-
-  .cocktail-track::-webkit-scrollbar {
-    display: none;
-  }
-
-  .cocktail-card {
-    flex: 0 0 78%;
-    scroll-snap-align: start;
   }
 
   .about-grid,
@@ -1561,9 +1528,6 @@ body.banner-open {
     font-size: 9px;
   }
 
-  .cocktail-card {
-    flex-basis: 84%;
-  }
 }
 
 @media (max-width: 640px) and (max-height: 720px) {
