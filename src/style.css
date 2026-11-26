@@ -349,6 +349,16 @@ ul {
   white-space: nowrap;
 }
 
+.hero-actions .btn-gold:last-child {
+  border: 1px solid rgba(196, 163, 108, 0.82);
+  background: transparent;
+  color: #fff;
+}
+
+.mobile-feature-nav {
+  display: none;
+}
+
 .social-proof {
   display: inline-flex;
   align-items: center;
@@ -409,6 +419,7 @@ ul {
 
 .cocktail-track {
   display: flex;
+  gap: 24px;
   overflow-x: auto;
   padding-inline: 20%;
   scrollbar-width: none;
@@ -434,20 +445,20 @@ ul {
 
 .cocktail-card h3 {
   position: absolute;
-  bottom: 20px;
+  bottom: 18px;
   left: 50%;
-  max-width: calc(100% - 24px);
+  max-width: calc(100% - 48px);
   margin: 0;
-  padding: 10px 18px;
+  padding: 8px 14px 7px;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  border-radius: 999px;
-  background: rgba(0, 0, 0, 0.68);
-  color: #fff;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.82) 18%, rgba(0, 0, 0, 0.82) 82%, transparent 100%);
+  color: var(--gold);
   font-family: var(--serif);
   font-size: clamp(11px, 1.3vw, 16px);
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.12em;
   text-align: center;
   text-overflow: ellipsis;
   transform: translateX(-50%);
@@ -835,8 +846,8 @@ body.banner-open {
 .timeline > li {
   position: relative;
   display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 20px;
+  grid-template-columns: 1fr;
+  gap: 0;
   padding-left: 22px;
 }
 
@@ -995,7 +1006,7 @@ body.banner-open {
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 16px 12px;
+  gap: 28px 24px;
 }
 
 .gallery-grid figure {
@@ -1015,6 +1026,75 @@ body.banner-open {
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.12em;
+  text-align: center;
+}
+
+.get-in-touch {
+  padding: 54px 0 64px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background:
+    radial-gradient(circle at 18% 40%, rgba(196, 163, 108, 0.05), transparent 32%);
+}
+
+.get-in-touch .container {
+  max-width: 460px;
+  margin-left: var(--pad);
+  margin-right: auto;
+}
+
+.get-in-touch h2 {
+  margin: 8px 0 6px;
+  color: #fff;
+  font-family: var(--serif);
+  font-size: clamp(30px, 4vw, 38px);
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+.get-in-touch__lead {
+  max-width: 340px;
+  color: #bcbcbc;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.get-in-touch__actions {
+  display: grid;
+  width: 360px;
+  max-width: 100%;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.get-in-touch__actions a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.get-in-touch__whatsapp {
+  background: #2ea66f;
+  color: #fff;
+}
+
+.get-in-touch__whatsapp:hover {
+  background: #39b67b;
+}
+
+.get-in-touch__outline {
+  border: 1px solid rgba(196, 163, 108, 0.78);
+  color: #fff;
+}
+
+.get-in-touch__outline:hover {
+  border-color: var(--gold);
+  background: rgba(196, 163, 108, 0.08);
 }
 
 .site-footer {
@@ -1024,7 +1104,7 @@ body.banner-open {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.3fr 0.9fr 1fr;
+  grid-template-columns: 1fr;
   gap: 60px;
   align-items: start;
 }
@@ -1278,6 +1358,7 @@ body.banner-open {
     min-height: 100dvh;
     max-height: 100dvh;
     align-items: stretch;
+    padding-bottom: 78px;
   }
 
   .hero-media img {
@@ -1301,7 +1382,7 @@ body.banner-open {
     flex: 1;
     min-height: 0;
     width: min(100% - 36px, var(--container));
-    padding: 16px 0 calc(12px + env(safe-area-inset-bottom));
+    padding: 16px 0 18px;
   }
 
   .hero-copy {
@@ -1310,9 +1391,10 @@ body.banner-open {
   }
 
   .hero h1 {
-    margin: 8px 0 10px;
-    font-size: clamp(34px, 10vw, 44px);
-    line-height: 0.96;
+    margin: 8px 0 12px;
+    font-size: clamp(38px, 11.5vw, 48px);
+    line-height: 0.92;
+    letter-spacing: 0.01em;
   }
 
   .hero-lead {
@@ -1324,23 +1406,68 @@ body.banner-open {
   .hero-actions {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 8px;
-    margin-top: 16px;
+    gap: 10px;
+    margin-top: 18px;
   }
 
   .hero-actions .btn {
-    width: 80%;
-    min-height: 42px;
-    padding: 0 12px;
-    font-size: 10px;
-    letter-spacing: 0.1em;
+    width: calc(100% - 44px);
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
     border-radius: 999px;
   }
 
+  .hero-actions .btn-gold:first-child {
+    margin-bottom: 0;
+  }
+
+  .hero-actions .btn-gold:last-child {
+    background: transparent;
+    border: 1px solid rgba(196, 163, 108, 0.82);
+    color: #fff;
+  }
+
   .social-proof {
-    gap: 9px;
-    margin-top: 14px;
-    font-size: 16px;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 14px;
+  }
+
+  .mobile-feature-nav {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    min-height: 78px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.96);
+  }
+
+  .mobile-feature-nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #e9e4d8;
+  }
+
+  .mobile-feature-nav svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: var(--gold);
+    stroke-width: 1.25;
+  }
+
+  .mobile-feature-nav span {
+    font-size: 9px;
+    letter-spacing: 0.08em;
   }
 
   .cocktails,
@@ -1375,6 +1502,17 @@ body.banner-open {
 
   .carousel {
     margin-inline: calc(var(--pad) * -1);
+  }
+
+  .cocktail-track {
+    gap: 12px;
+  }
+
+  .cocktail-card h3 {
+    bottom: 14px;
+    max-width: calc(100% - 28px);
+    padding: 7px 10px 6px;
+    font-size: 11px;
   }
 
   .carousel-btn {
@@ -1431,7 +1569,7 @@ body.banner-open {
   .gallery-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px 8px;
+    gap: 18px 14px;
   }
 
   .gallery-grid img {
@@ -1466,6 +1604,33 @@ body.banner-open {
   .copyright {
     margin-top: 36px;
     padding: 0 var(--pad);
+  }
+
+  .get-in-touch {
+    padding: 38px 0 46px;
+  }
+
+  .get-in-touch .container {
+    width: calc(100% - 36px);
+    max-width: none;
+    margin-left: 18px;
+  }
+
+  .get-in-touch h2 {
+    margin-top: 6px;
+    font-size: 30px;
+  }
+
+  .get-in-touch__lead {
+    max-width: 290px;
+  }
+
+  .get-in-touch__actions {
+    width: 100%;
+  }
+
+  .get-in-touch__actions a {
+    min-height: 46px;
   }
 }
 

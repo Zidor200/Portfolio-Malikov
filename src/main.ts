@@ -88,13 +88,15 @@ const renderCocktails = () => {
   if (cards.length) {
     track.prepend(cloneCard(cards[cards.length - 1]))
     track.append(cloneCard(cards[0]))
-    track.scrollLeft = cards[0].getBoundingClientRect().width
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+    track.scrollLeft = cards[0].getBoundingClientRect().width + gap
   }
 
   track.addEventListener('scrollend', () => {
     const card = track.querySelector<HTMLElement>('.cocktail-card')
     if (!card) return
-    const cardWidth = card.getBoundingClientRect().width
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+    const cardWidth = card.getBoundingClientRect().width + gap
     const index = Math.round(track.scrollLeft / cardWidth)
     if (index === 0) {
       track.scrollLeft = cards.length * cardWidth
@@ -108,7 +110,8 @@ const scrollCocktails = (direction: number) => {
   if (!track) return
   const card = track.querySelector<HTMLElement>('.cocktail-card')
   if (!card) return
-  track.scrollBy({ left: direction * card.getBoundingClientRect().width, behavior: 'smooth' })
+  const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 0
+  track.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap), behavior: 'smooth' })
 }
 
 renderCocktails()
