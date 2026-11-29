@@ -47,6 +47,9 @@ const track = document.querySelector<HTMLElement>('[data-track]')
 const prev = document.querySelector<HTMLButtonElement>('.carousel-btn.prev')
 const next = document.querySelector<HTMLButtonElement>('.carousel-btn.next')
 
+const cocktailImageSrc = (image: string) =>
+  `/matrials/${image.split('/').map((part) => encodeURIComponent(part)).join('/')}`
+
 const renderCocktails = () => {
   if (!track) return
 
@@ -63,7 +66,7 @@ const renderCocktails = () => {
       imageWrap.className = 'card-image'
 
       const img = document.createElement('img')
-      img.src = `/matrials/${encodeURIComponent(cocktail.image)}`
+      img.src = cocktailImageSrc(cocktail.images[0])
       img.alt = `${cocktail.name} cocktail`
       imageWrap.append(img)
 
@@ -120,31 +123,45 @@ next?.addEventListener('click', () => scrollCocktails(1))
 
 const cocktails = cocktailData.signatureCocktails
 const banner = document.querySelector<HTMLElement>('[data-banner]')
+const bannerDialog = banner?.querySelector<HTMLElement>('.cocktail-banner__dialog')
 const bannerPanel = banner?.querySelector<HTMLElement>('.cocktail-banner__panel')
+const bannerLayout = banner?.querySelector<HTMLElement>('.cocktail-banner__layout')
+const bannerDetails = banner?.querySelector<HTMLElement>('.cocktail-banner__details')
 const bannerImage = banner?.querySelector<HTMLImageElement>('[data-banner-image]')
+const bannerExpand = banner?.querySelector<HTMLButtonElement>('[data-banner-expand]')
+const bannerPrev = banner?.querySelector<HTMLButtonElement>('[data-banner-prev]')
+const bannerNext = banner?.querySelector<HTMLButtonElement>('[data-banner-next]')
 const bannerTitle = banner?.querySelector<HTMLElement>('[data-banner-title]')
 const bannerDescription = banner?.querySelector<HTMLElement>('[data-banner-description]')
-const bannerGlass = banner?.querySelector<HTMLElement>('[data-banner-glass]')
-const bannerGarnish = banner?.querySelector<HTMLElement>('[data-banner-garnish]')
-const bannerServe = banner?.querySelector<HTMLElement>('[data-banner-serve]')
+const bannerEmpty = banner?.querySelector<HTMLElement>('[data-banner-empty]')
 const bannerIngredients = banner?.querySelector<HTMLElement>('[data-banner-ingredients]')
+const bannerIngredientsTitle = banner?.querySelector<HTMLElement>('[data-banner-ingredients-title]')
 const bannerTags = banner?.querySelector<HTMLElement>('[data-banner-tags]')
 const bannerThumbs = banner?.querySelector<HTMLElement>('[data-banner-thumbs]')
 let bannerIndex = 0
-
-const cocktailImageSrc = (image: string) => `/matrials/${encodeURIComponent(image)}`
+let bannerImageIndex = 0
 
 const renderBanner = () => {
   const cocktail = cocktails[bannerIndex]
   if (!cocktail || !bannerImage || !bannerTitle || !bannerDescription) return
 
-  bannerImage.src = cocktailImageSrc(cocktail.image)
-  bannerImage.alt = `${cocktail.name} cocktail`
+  const image = cocktail.images[bannerImageIndex]
+  const hasMultipleImages = cocktail.images.length > 1
+  bannerImage.src = cocktailImageSrc(image)
+  bannerImage.alt = `${cocktail.name} cocktail, photo ${bannerImageIndex + 1} of ${cocktail.images.length}`
+  banner?.classList.toggle('has-single-image', !hasMultipleImages)
+  if (bannerPrev) bannerPrev.hidden = cocktails.length < 2
+  if (bannerNext) bannerNext.hidden = cocktails.length < 2
   bannerTitle.textContent = cocktail.name
   bannerDescription.textContent = cocktail.description
-  if (bannerGlass) bannerGlass.textContent = cocktail.glass
-  if (bannerGarnish) bannerGarnish.textContent = cocktail.garnish
-  if (bannerServe) bannerServe.textContent = cocktail.serve
+  bannerDescription.hidden = !cocktail.description
+  if (bannerEmpty) {
+    const hasDetails =
+      Boolean(cocktail.description) ||
+      cocktail.ingredients.length > 0 ||
+      cocktail.profile.length > 0
+    bannerEmpty.hidden = hasDetails
+  }
 
   if (bannerIngredients) {
     bannerIngredients.replaceChildren(
@@ -154,6 +171,10 @@ const renderBanner = () => {
         return item
       }),
     )
+    bannerIngredients.hidden = cocktail.ingredients.length === 0
+  }
+  if (bannerIngredientsTitle) {
+    bannerIngredientsTitle.hidden = cocktail.ingredients.length === 0
   }
 
   if (bannerTags) {
@@ -164,45 +185,79 @@ const renderBanner = () => {
         return span
       }),
     )
+    bannerTags.hidden = cocktail.profile.length === 0
   }
 
-  bannerThumbs?.querySelectorAll('button').forEach((thumb, index) => {
-    thumb.classList.toggle('is-active', index === bannerIndex)
-  })
+  renderBannerThumbs()
 }
 
 const renderBannerThumbs = () => {
-  if (!bannerThumbs) return
+  const cocktail = cocktails[bannerIndex]
+  if (!bannerThumbs || !cocktail) return
+  if (cocktail.images.length < 2) {
+    bannerThumbs.replaceChildren()
+    bannerThumbs.hidden = true
+    return
+  }
 
+  bannerThumbs.hidden = false
   bannerThumbs.replaceChildren(
-    ...cocktails.map((cocktail, index) => {
+    ...cocktail.images.slice(1, 3).map((_, offset) => {
+      const index = (bannerImageIndex + offset + 1) % cocktail.images.length
+      const image = cocktail.images[index]
       const button = document.createElement('button')
       button.type = 'button'
-      button.setAttribute('aria-label', cocktail.name)
+      button.setAttribute('aria-label', `Show ${cocktail.name} photo ${index + 1}`)
 
       const img = document.createElement('img')
-      img.src = cocktailImageSrc(cocktail.image)
+      img.src = cocktailImageSrc(image)
       img.alt = ''
       button.append(img)
-      button.addEventListener('click', () => openBanner(index))
+      button.addEventListener('click', () => {
+        bannerImageIndex = index
+        renderBanner()
+      })
       return button
     }),
   )
 }
 
-const openBanner = (index: number) => {
+const setBannerCocktail = (index: number) => {
   bannerIndex = (index + cocktails.length) % cocktails.length
+  bannerImageIndex = 0
   renderBanner()
+  if (bannerLayout) bannerLayout.scrollTop = 0
+  if (bannerDetails) bannerDetails.scrollTop = 0
+}
+
+const openBanner = (index: number) => {
+  setBannerCocktail(index)
   if (!banner) return
   banner.hidden = false
   document.body.classList.add('banner-open')
-  bannerPanel?.focus()
+  bannerDialog?.focus()
 }
 
 const closeBanner = () => {
   if (!banner) return
   banner.hidden = true
   document.body.classList.remove('banner-open')
+  banner.classList.remove('is-image-expanded')
+  bannerExpand?.setAttribute('aria-pressed', 'false')
+  bannerExpand?.setAttribute('aria-label', 'Expand cocktail photo')
+}
+
+document.querySelectorAll<HTMLAnchorElement>('.site-header a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', closeBanner)
+})
+
+if (bannerExpand) {
+  bannerExpand.addEventListener('click', () => {
+    const expanded = !banner?.classList.contains('is-image-expanded')
+    banner?.classList.toggle('is-image-expanded', expanded)
+    bannerExpand.setAttribute('aria-pressed', String(expanded))
+    bannerExpand.setAttribute('aria-label', expanded ? 'Return to cocktail details' : 'Expand cocktail photo')
+  })
 }
 
 renderBannerThumbs()
@@ -234,14 +289,44 @@ banner?.querySelectorAll('[data-banner-close]').forEach((el) => {
   el.addEventListener('click', closeBanner)
 })
 
-banner?.querySelector('[data-banner-prev]')?.addEventListener('click', () => openBanner(bannerIndex - 1))
-banner?.querySelector('[data-banner-next]')?.addEventListener('click', () => openBanner(bannerIndex + 1))
+bannerPrev?.addEventListener('click', () => setBannerCocktail(bannerIndex - 1))
+bannerNext?.addEventListener('click', () => setBannerCocktail(bannerIndex + 1))
+
+let swipeStart: { x: number; y: number } | null = null
+
+bannerPanel?.addEventListener('pointerdown', (event) => {
+  if (event.pointerType === 'mouse' || event.button !== 0) return
+  if ((event.target as HTMLElement).closest('button, a, [data-banner-thumbs]')) return
+  swipeStart = { x: event.clientX, y: event.clientY }
+})
+
+bannerPanel?.addEventListener('pointerup', (event) => {
+  if (!swipeStart) return
+  const deltaX = event.clientX - swipeStart.x
+  const deltaY = event.clientY - swipeStart.y
+  swipeStart = null
+
+  if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.25) return
+  setBannerCocktail(bannerIndex + (deltaX < 0 ? 1 : -1))
+})
+
+bannerPanel?.addEventListener('pointercancel', () => {
+  swipeStart = null
+})
 
 window.addEventListener('keydown', (event) => {
-  if (banner?.hidden) return
-  if (event.key === 'Escape') closeBanner()
-  if (event.key === 'ArrowLeft') openBanner(bannerIndex - 1)
-  if (event.key === 'ArrowRight') openBanner(bannerIndex + 1)
+  if (!banner || banner.hidden) return
+  if (event.key === 'Escape') {
+    if (banner.classList.contains('is-image-expanded')) {
+      banner.classList.remove('is-image-expanded')
+      bannerExpand?.setAttribute('aria-pressed', 'false')
+      bannerExpand?.setAttribute('aria-label', 'Expand cocktail photo')
+    } else {
+      closeBanner()
+    }
+  }
+  if (event.key === 'ArrowLeft') setBannerCocktail(bannerIndex - 1)
+  if (event.key === 'ArrowRight') setBannerCocktail(bannerIndex + 1)
 })
 
 const gallery = document.querySelector<HTMLElement>('[data-gallery]')
@@ -254,7 +339,7 @@ const renderGallery = () => {
       const figure = document.createElement('figure')
 
       const img = document.createElement('img')
-      img.src = `/matrials/${encodeURIComponent(cocktail.image)}`
+      img.src = cocktailImageSrc(cocktail.image)
       img.alt = `${cocktail.name} cocktail`
 
       const caption = document.createElement('figcaption')

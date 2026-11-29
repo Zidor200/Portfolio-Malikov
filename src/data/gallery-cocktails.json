@@ -3,17 +3,20 @@
     { "name": "AFFOGATO MARTINI", "image": "Affogato  Martini.jpg" },
     { "name": "APÉROL SOUR", "image": "Apérol sour.jpg" },
     { "name": "APÉROL SPRITZ", "image": "Apérol spritz.jpg" },
-    { "name": "CARTHAGE ROSE", "image": "CARTHAGE ROSE.jpeg" },
+    { "name": "BLUE HAWAIIAN", "image": "Blue Hawaiian .jpeg" },
+    { "name": "BLUE MOJITO", "image": "Blue mojito.jpeg" },
     { "name": "CRIMSON VEIL", "image": "CRIMSON VEIL.jpeg" },
-    { "name": "EXPRESSO MARTINI", "image": "Expresso martini.jpg" },
+    { "name": "ESPRESSO MARTINI", "image": "Expresso martini.jpg" },
+    { "name": "GALAXY", "image": "S-Galaxy.jpg" },
     { "name": "GILDED PETAL", "image": "GILDED PETAL.jpeg" },
     { "name": "GIN BASILIC SMASH", "image": "Gin Basilic smash.jpg" },
     { "name": "GOLDEN RITUAL", "image": "GOLDEN RITUAL.jpeg" },
-    { "name": "HUGO SPRITZ", "image": "Hugo spritz.jpg" },
+    { "name": "HUGO SPRITZ", "image": "Hugo Spritz.jpeg" },
     { "name": "LIMONCELLO SPRITZ", "image": "Limoncello spritz.jpg" },
     { "name": "NEGRONI", "image": "NEGRONI.jpg" },
     { "name": "PINA COLADA", "image": "Pina colada.jpg" },
     { "name": "RUBY AGAVE", "image": "RUBY AGAVE.jpeg" },
+    { "name": "SPICY MARGARITA", "image": "Spicy margarita.jpeg" },
     { "name": "VELVET BLOOM", "image": "VELVET BLOOM.jpeg" }
   ]
 }
