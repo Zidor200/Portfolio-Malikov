@@ -32,9 +32,13 @@ window.addEventListener('resize', () => {
 const setActive = () => {
   const y = window.scrollY + 120
   let current = links[0]
+  let currentTop = -Infinity
 
   sections.forEach((section, index) => {
-    if (section.offsetTop <= y) current = links[index]
+    if (section.offsetTop <= y && section.offsetTop > currentTop) {
+      current = links[index]
+      currentTop = section.offsetTop
+    }
   })
 
   links.forEach((link) => link.classList.toggle('is-active', link === current))
