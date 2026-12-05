@@ -588,18 +588,23 @@ body.banner-open .site-header {
 }
 
 .cocktail-banner__media {
+  --photo-size: min(100cqw, calc((100cqh - 12px) * 2 / 3));
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   height: 100%;
   min-height: 0;
+  container-type: size;
   overflow: hidden;
   background: #111;
 }
 
 .cocktail-banner__media > img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: calc(100% - 128px);
+  width: var(--photo-size);
+  aspect-ratio: 1;
   object-fit: cover;
   filter: brightness(0.92) contrast(1.05) saturate(0.95);
 }
@@ -609,7 +614,7 @@ body.banner-open .site-header {
 }
 
 .cocktail-banner.has-single-image .cocktail-banner__media > img {
-  height: 100%;
+  width: min(100cqw, 100cqh);
 }
 
 .cocktail-banner__nav {
@@ -641,25 +646,6 @@ body.banner-open .site-header {
 
 .cocktail-banner__nav.next {
   right: 0;
-}
-
-.cocktail-banner__expand {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 3;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.45);
-}
-
-.cocktail-banner__expand:hover {
-  border-color: var(--gold);
-  color: var(--gold);
 }
 
 .cocktail-banner__details {
@@ -714,17 +700,10 @@ body.banner-open .site-header {
 }
 
 .cocktail-banner__thumbs {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 2;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
-  height: 128px;
-  box-sizing: border-box;
-  padding: 8px;
+  width: var(--photo-size);
   background: #0b0b0b;
 }
 
@@ -734,8 +713,9 @@ body.banner-open .site-header {
 
 .cocktail-banner__thumbs button {
   width: 100%;
-  height: 100%;
+  aspect-ratio: 1;
   overflow: hidden;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 6px;
 }
@@ -748,34 +728,6 @@ body.banner-open .site-header {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.cocktail-banner.is-image-expanded .cocktail-banner__dialog {
-  width: 100%;
-  height: 100%;
-}
-
-.cocktail-banner.is-image-expanded .cocktail-banner__panel {
-  border: 0;
-  border-radius: 0;
-}
-
-.cocktail-banner.is-image-expanded .cocktail-banner__layout {
-  grid-template-columns: 1fr;
-  grid-template-rows: minmax(0, 1fr);
-  grid-auto-rows: auto;
-  align-content: stretch;
-  height: 100%;
-}
-
-.cocktail-banner.is-image-expanded .cocktail-banner__media {
-  height: 100%;
-  min-height: 0;
-  max-height: none;
-}
-
-.cocktail-banner.is-image-expanded .cocktail-banner__details {
-  display: none;
 }
 
 .about {
@@ -820,32 +772,6 @@ body.banner-open .site-header {
   font-size: 13.5px;
   font-weight: 300;
   line-height: 1.75;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 36px;
-}
-
-.stats strong {
-  display: block;
-  color: #fff;
-  font-family: var(--serif);
-  font-size: 28px;
-  font-weight: 500;
-  line-height: 1;
-}
-
-.stats span {
-  display: block;
-  margin-top: 8px;
-  color: var(--gold);
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
 }
 
 .craft-grid {
@@ -1005,6 +931,11 @@ body.banner-open .site-header {
   line-height: 1.65;
 }
 
+.credentials p.eyebrow {
+  color: #fff;
+  font-weight: 600;
+}
+
 .credentials ul {
   display: grid;
   gap: 10px;
@@ -1104,8 +1035,7 @@ body.banner-open .site-header {
 
 .get-in-touch .container {
   max-width: 460px;
-  margin-left: var(--pad);
-  margin-right: auto;
+  text-align: center;
 }
 
 .get-in-touch h2 {
@@ -1119,6 +1049,7 @@ body.banner-open .site-header {
 
 .get-in-touch__lead {
   max-width: 340px;
+  margin: 0 auto;
   color: #bcbcbc;
   font-size: 14px;
   line-height: 1.45;
@@ -1129,7 +1060,7 @@ body.banner-open .site-header {
   width: 360px;
   max-width: 100%;
   gap: 10px;
-  margin-top: 20px;
+  margin: 20px auto 0;
 }
 
 .get-in-touch__actions a {
@@ -1611,17 +1542,6 @@ body.banner-open .site-header {
     display: none;
   }
 
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 18px 12px;
-    margin-top: 28px;
-  }
-
-  .stats strong {
-    font-size: 26px;
-  }
-
   .craft-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -1678,8 +1598,6 @@ body.banner-open .site-header {
 
   .get-in-touch .container {
     width: calc(100% - 36px);
-    max-width: none;
-    margin-left: 18px;
   }
 
   .get-in-touch h2 {
@@ -1728,14 +1646,10 @@ body.banner-open .site-header {
   }
 
   .cocktail-banner__media {
-    min-height: 38dvh;
-    height: 42dvh;
-    max-height: 46dvh;
-  }
-
-  .cocktail-banner__media > img {
-    inset: 0 0 auto;
-    height: calc(100% - 106px);
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: 2 / 3;
   }
 
   .cocktail-banner__nav {
@@ -1752,10 +1666,6 @@ body.banner-open .site-header {
     right: calc(50% - 48px);
   }
 
-  .cocktail-banner__expand {
-    right: 52px;
-  }
-
   .cocktail-banner__details {
     padding: 22px 20px 18px;
     border-top: 1px solid var(--line);
@@ -1764,16 +1674,6 @@ body.banner-open .site-header {
 
   .cocktail-banner__details h3 {
     font-size: clamp(24px, 8vw, 32px);
-  }
-
-  .cocktail-banner__thumbs {
-    top: auto;
-    bottom: 0;
-    height: 106px;
-    box-sizing: border-box;
-    padding: 6px;
-    border-top: 1px solid var(--line);
-    background: #0b0b0b;
   }
 
   .cocktail-banner__close {

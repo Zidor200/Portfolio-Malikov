@@ -128,7 +128,6 @@ const bannerPanel = banner?.querySelector<HTMLElement>('.cocktail-banner__panel'
 const bannerLayout = banner?.querySelector<HTMLElement>('.cocktail-banner__layout')
 const bannerDetails = banner?.querySelector<HTMLElement>('.cocktail-banner__details')
 const bannerImage = banner?.querySelector<HTMLImageElement>('[data-banner-image]')
-const bannerExpand = banner?.querySelector<HTMLButtonElement>('[data-banner-expand]')
 const bannerPrev = banner?.querySelector<HTMLButtonElement>('[data-banner-prev]')
 const bannerNext = banner?.querySelector<HTMLButtonElement>('[data-banner-next]')
 const bannerTitle = banner?.querySelector<HTMLElement>('[data-banner-title]')
@@ -242,23 +241,11 @@ const closeBanner = () => {
   if (!banner) return
   banner.hidden = true
   document.body.classList.remove('banner-open')
-  banner.classList.remove('is-image-expanded')
-  bannerExpand?.setAttribute('aria-pressed', 'false')
-  bannerExpand?.setAttribute('aria-label', 'Expand cocktail photo')
 }
 
 document.querySelectorAll<HTMLAnchorElement>('.site-header a[href^="#"]').forEach((link) => {
   link.addEventListener('click', closeBanner)
 })
-
-if (bannerExpand) {
-  bannerExpand.addEventListener('click', () => {
-    const expanded = !banner?.classList.contains('is-image-expanded')
-    banner?.classList.toggle('is-image-expanded', expanded)
-    bannerExpand.setAttribute('aria-pressed', String(expanded))
-    bannerExpand.setAttribute('aria-label', expanded ? 'Return to cocktail details' : 'Expand cocktail photo')
-  })
-}
 
 renderBannerThumbs()
 
@@ -317,13 +304,7 @@ bannerPanel?.addEventListener('pointercancel', () => {
 window.addEventListener('keydown', (event) => {
   if (!banner || banner.hidden) return
   if (event.key === 'Escape') {
-    if (banner.classList.contains('is-image-expanded')) {
-      banner.classList.remove('is-image-expanded')
-      bannerExpand?.setAttribute('aria-pressed', 'false')
-      bannerExpand?.setAttribute('aria-label', 'Expand cocktail photo')
-    } else {
-      closeBanner()
-    }
+    closeBanner()
   }
   if (event.key === 'ArrowLeft') setBannerCocktail(bannerIndex - 1)
   if (event.key === 'ArrowRight') setBannerCocktail(bannerIndex + 1)

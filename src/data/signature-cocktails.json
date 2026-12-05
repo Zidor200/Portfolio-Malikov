@@ -1,10 +1,10 @@
 {
   "signatureCocktails": [
     {
-      "id": "basilic-noir",
-      "name": "BASILIC NOIR",
-      "images": ["signature/BASILIC NOIR.jpeg", "signature/BASILIC NOIR2.jpeg", "signature/BASILIC NOIR3.jpeg"],
-      "ingredients": ["Coconut Milk", "Pineapple", "Lemon", "Blueberry", "Basil-Infused Vodka"],
+      "id": "the-pink-hour",
+      "name": "THE PINK HOUR",
+      "images": ["signature/The pink hour.png", "signature/The pink hour1.jpeg", "signature/The pink hour2.jpeg"],
+      "ingredients": ["Raspberry", "Passion Fruit", "Vanilla", "Lime Juice", "Aromatic Bitters"],
       "profile": [],
       "description": "A milk-washed cocktail.",
       "glass": "Coupe",
@@ -12,23 +12,23 @@
       "serve": ""
     },
     {
-      "id": "berry-obsession",
-      "name": "BERRY OBSESSION",
-      "images": ["signature/BERRY OBSESSION.jpeg", "signature/BERRY OBSESSION1.jpeg"],
-      "ingredients": ["Blueberry", "Coconut", "Pineapple Juice", "Fresh Lime", "Ginger"],
+      "id": "rose-of-carthage",
+      "name": "ROSE OF CARTHAGE",
+      "images": ["signature/rose of carthage.png", "signature/rose of carthage1.jpeg", "signature/rose of carthage2.jpeg"],
+      "ingredients": ["Ginger-Infused Vodka", "Lemon", "Orange", "Rose", "Triple Sec"],
       "profile": [],
-      "description": "",
-      "glass": "Coupe",
+      "description": "A gelatin-clarified cocktail.",
+      "glass": "Old-fashioned",
       "garnish": "",
       "serve": ""
     },
     {
-      "id": "cerise-royale",
-      "name": "CERISE ROYALE",
-      "images": ["signature/CERISE ROYALE.jpeg", "signature/CERISE ROYALE1.jpeg", "signature/CERISE ROYALE2.jpeg"],
-      "ingredients": ["Tequila", "Amaretto", "Fresh Cherry", "Vanilla", "Lemon"],
+      "id": "golden-river",
+      "name": "GOLDEN RIVER",
+      "images": ["signature/Golden River.png", "signature/Golden River2.jpeg", "signature/Golden River3.jpeg"],
+      "ingredients": ["Coconut Milk", "Mango", "Lemon", "Pineapple", "Rose-Infused Vodka", "Orange Blossom Water"],
       "profile": [],
-      "description": "A milk-washed Italian Margarita.",
+      "description": "A milk-washed cocktail.",
       "glass": "Coupe",
       "garnish": "",
       "serve": ""
@@ -36,7 +36,7 @@
     {
       "id": "chocolate-pina-colada",
       "name": "CHOCOLATE PIÑA COLADA",
-      "images": ["signature/Chocolate piña colada.jpeg", "signature/Chocolate piña colada2.jpeg", "signature/Chocolate piña colada3.jpeg"],
+      "images": ["signature/Chocolate piña colada.png", "signature/Chocolate piña colada2.jpeg", "signature/Chocolate piña colada3.jpeg"],
       "ingredients": ["Coconut Milk", "Pineapple", "Rum", "Dark Chocolate", "Chocolate Bitters"],
       "profile": ["Creamy", "Tropical", "Cocoa", "Rich"],
       "description": "An indulgent tropical creation where coconut and pineapple meet deep dark chocolate and aromatic cocoa bitters.",
@@ -45,21 +45,21 @@
       "serve": "Built over pebble ice"
     },
     {
-      "id": "golden-negroni",
-      "name": "GOLDEN NEGRONI",
-      "images": ["signature/GOLDEN NEGRONI.jpeg", "signature/GOLDEN NEGRONI1.jpeg", "signature/GOLDEN NEGRONI2.jpeg"],
-      "ingredients": ["Grapefruit-Infused Gin", "Martini Rosso", "Campari", "Elderflower"],
+      "id": "berry-obsession",
+      "name": "BERRY OBSESSION",
+      "images": ["signature/BERRY OBSESSION.png", "signature/BERRY OBSESSION1.jpeg"],
+      "ingredients": ["Blueberry", "Coconut", "Pineapple Juice", "Fresh Lime", "Ginger"],
       "profile": [],
-      "description": "A milk-washed Negroni.",
-      "glass": "Old-fashioned",
+      "description": "",
+      "glass": "Coupe",
       "garnish": "",
       "serve": ""
     },
     {
-      "id": "golden-river",
-      "name": "GOLDEN RIVER",
-      "images": ["signature/Golden River.jpeg", "signature/Golden River2.jpeg", "signature/Golden River3.jpeg"],
-      "ingredients": ["Coconut Milk", "Mango", "Lemon", "Pineapple", "Rose-Infused Vodka", "Orange Blossom Water"],
+      "id": "basilic-noir",
+      "name": "BASILIC NOIR",
+      "images": ["signature/BASILIC NOIR.png", "signature/BASILIC NOIR2.jpeg", "signature/BASILIC NOIR3.jpeg"],
+      "ingredients": ["Coconut Milk", "Pineapple", "Lemon", "Blueberry", "Basil-Infused Vodka"],
       "profile": [],
       "description": "A milk-washed cocktail.",
       "glass": "Coupe",
@@ -80,7 +80,7 @@
     {
       "id": "hazelnut-river",
       "name": "HAZELNUT RIVER",
-      "images": ["signature/Hazelnut river.jpeg", "signature/Hazelnut river1.jpeg", "signature/Hazelnut river2.jpeg", "signature/Hazelnut river3.jpeg"],
+      "images": ["signature/Hazelnut river.png", "signature/Hazelnut river1.jpeg", "signature/Hazelnut river2.jpeg", "signature/Hazelnut river3.jpeg"],
       "ingredients": ["Oak-aged Rum", "Cognac", "Maple", "Orange Bitters", "Walnut Liqueur"],
       "profile": ["Woody", "Rich", "Warm", "Refined"],
       "description": "A mock-up cask-inspired serve of oak-aged rum and cognac, rounded by maple, walnut and orange bitters.",
@@ -89,12 +89,12 @@
       "serve": "Stirred, served up"
     },
     {
-      "id": "rose-of-carthage",
-      "name": "ROSE OF CARTHAGE",
-      "images": ["signature/rose of carthage.jpeg", "signature/rose of carthage1.jpeg", "signature/rose of carthage2.jpeg"],
-      "ingredients": ["Ginger-Infused Vodka", "Lemon", "Orange", "Rose", "Triple Sec"],
+      "id": "golden-negroni",
+      "name": "GOLDEN NEGRONI",
+      "images": ["signature/GOLDEN NEGRONI.png", "signature/GOLDEN NEGRONI1.jpeg", "signature/GOLDEN NEGRONI2.jpeg"],
+      "ingredients": ["Grapefruit-Infused Gin", "Martini Rosso", "Campari", "Elderflower"],
       "profile": [],
-      "description": "A gelatin-clarified cocktail.",
+      "description": "A milk-washed Negroni.",
       "glass": "Old-fashioned",
       "garnish": "",
       "serve": ""
@@ -102,7 +102,7 @@
     {
       "id": "the-confluence",
       "name": "THE CONFLUENCE",
-      "images": ["signature/THE CONFLUENCE .jpeg", "signature/THE CONFLUENCE1.jpeg", "signature/THE CONFLUENCE2.png"],
+      "images": ["signature/THE CONFLUENCE .png", "signature/THE CONFLUENCE1.jpeg", "signature/THE CONFLUENCE2.png"],
       "ingredients": ["Coconut Milk", "Fresh Pineapple Juice", "Fresh Lime Juice", "White Rum", "Blue Curaçao and Passion Fruit Foam"],
       "profile": [],
       "description": "",
@@ -111,12 +111,12 @@
       "serve": ""
     },
     {
-      "id": "the-pink-hour",
-      "name": "THE PINK HOUR",
-      "images": ["signature/The pink hour.jpeg", "signature/The pink hour1.jpeg", "signature/The pink hour2.jpeg"],
-      "ingredients": ["Raspberry", "Passion Fruit", "Vanilla", "Lime Juice", "Aromatic Bitters"],
+      "id": "cerise-royale",
+      "name": "CERISE ROYALE",
+      "images": ["signature/CERISE ROYALE.png", "signature/CERISE ROYALE1.jpeg", "signature/CERISE ROYALE2.jpeg"],
+      "ingredients": ["Tequila", "Amaretto", "Fresh Cherry", "Vanilla", "Lemon"],
       "profile": [],
-      "description": "A milk-washed cocktail.",
+      "description": "A milk-washed Italian Margarita.",
       "glass": "Coupe",
       "garnish": "",
       "serve": ""
