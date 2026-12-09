@@ -1,19 +1,26 @@
 {
   "cocktails": [
-    { "name": "AFFOGATO MARTINI", "image": "Affogato  Martini.jpg" },
-    { "name": "APÉROL SOUR", "image": "Apérol sour.jpg" },
-    { "name": "CAMPARI SPRITZ", "image": "Apérol spritz.jpg" },
+    { "name": "AFFOGATO MARTINI", "image": "Affogato martini.jpeg" },
+    { "name": "APÉROL SOUR", "image": "Aperol sour.jpeg" },
+    { "name": "CAMPARI SPRITZ", "image": "Campari Spritz.jpeg" },
     { "name": "BLUE HAWAIIAN", "image": "Blue Hawaiian .jpeg" },
     { "name": "BLUE MOJITO", "image": "Blue mojito.jpeg" },
+    { "name": "DEVIL MARGARITA", "image": "Devil margarita.jpeg" },
+    { "name": "DIRTY MARTINI", "image": "Dirty martini.jpeg" },
+    { "name": "EASTSIDE", "image": "Eastside.jpeg" },
     { "name": "ESPRESSO MARTINI", "image": "Expresso martini.jpg" },
     { "name": "GALAXY", "image": "S-Galaxy.jpg" },
     { "name": "GILDED PETAL", "image": "GILDED PETAL.jpeg" },
-    { "name": "GIN BASILIC SMASH", "image": "Gin Basilic smash.jpg" },
+    { "name": "GIN BASILIC SMASH", "image": "Gin basilic smash.jpeg" },
     { "name": "GOLDEN RITUAL", "image": "GOLDEN RITUAL.jpeg" },
     { "name": "HUGO SPRITZ", "image": "Hugo Spritz.jpeg" },
+    { "name": "LE CARDINALE", "image": "Le Cardinale.jpeg" },
     { "name": "LIMONCELLO SPRITZ", "image": "Limoncello spritz.jpg" },
     { "name": "NEGRONI", "image": "NEGRONI.jpg" },
+    { "name": "OLD FASHION", "image": "Old fashion.jpeg" },
+    { "name": "PALOMA", "image": "Paloma.jpeg" },
     { "name": "PINA COLADA", "image": "Pina colada.jpg" },
-    { "name": "SPICY MARGARITA", "image": "Spicy margarita.jpeg" }
+    { "name": "SPICY MARGARITA", "image": "Spicy margarita.jpeg" },
+    { "name": "VESPER", "image": "Vesper.jpeg" }
   ]
 }

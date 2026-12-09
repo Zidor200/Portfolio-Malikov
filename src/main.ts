@@ -126,6 +126,35 @@ prev?.addEventListener('click', () => scrollCocktails(-1))
 next?.addEventListener('click', () => scrollCocktails(1))
 
 const cocktails = cocktailData.signatureCocktails
+const events = [
+  {
+    id: 'british-embassy',
+    name: 'British Embassy',
+    location: 'British Embassy · Tunis',
+    description: 'A diplomatic reception celebrating the birthday of King Charles III. Premium cocktail service in an international hospitality setting, with a strong focus on presentation, service and guest experience.',
+    images: ['events/britsh1.jpeg', 'events/britsh2.jpeg', 'events/britsh3.jpeg'],
+    ingredients: [],
+    profile: [],
+  },
+  {
+    id: 'porsche-cayenne',
+    name: 'PORSCHE CAYENNE ELECTRIC LAUNCH',
+    location: 'Domaine Cap Zebib · Bizerte',
+    description: 'Launch event for the new 100% electric Porsche Cayenne in a premium setting at Domaine Cap Zebib. Cocktail service combining luxury hospitality, brand experience and guest engagement.',
+    images: ['events/Porche1.jpeg', 'events/Porche2.jpeg', 'events/Porche3.jpeg'],
+    ingredients: [],
+    profile: [],
+  },
+  {
+    id: 'torchi-food-awards',
+    name: 'TORCHI FOOD AWARDS 2026',
+    location: 'Hotel Oceana · Hammamet · Sponsored by Boga',
+    description: 'A premium food and hospitality event celebrating Tunisia’s culinary scene. The cocktail bar was designed around a 1947 traditional Djerbian grocery concept, combining Tunisian heritage, mixology and an immersive guest experience.',
+    images: ['events/Torchi1.jpeg', 'events/Torchi2.jpeg', 'events/Torchi3.jpeg'],
+    ingredients: [],
+    profile: [],
+  },
+]
 const banner = document.querySelector<HTMLElement>('[data-banner]')
 const bannerDialog = banner?.querySelector<HTMLElement>('.cocktail-banner__dialog')
 const bannerPanel = banner?.querySelector<HTMLElement>('.cocktail-banner__panel')
@@ -135,6 +164,8 @@ const bannerImage = banner?.querySelector<HTMLImageElement>('[data-banner-image]
 const bannerPrev = banner?.querySelector<HTMLButtonElement>('[data-banner-prev]')
 const bannerNext = banner?.querySelector<HTMLButtonElement>('[data-banner-next]')
 const bannerTitle = banner?.querySelector<HTMLElement>('[data-banner-title]')
+const bannerCategory = banner?.querySelector<HTMLElement>('[data-banner-category]')
+const bannerLocation = banner?.querySelector<HTMLElement>('[data-banner-location]')
 const bannerDescription = banner?.querySelector<HTMLElement>('[data-banner-description]')
 const bannerEmpty = banner?.querySelector<HTMLElement>('[data-banner-empty]')
 const bannerIngredients = banner?.querySelector<HTMLElement>('[data-banner-ingredients]')
@@ -143,19 +174,33 @@ const bannerTags = banner?.querySelector<HTMLElement>('[data-banner-tags]')
 const bannerThumbs = banner?.querySelector<HTMLElement>('[data-banner-thumbs]')
 let bannerIndex = 0
 let bannerImageIndex = 0
+let bannerKind: 'cocktail' | 'event' = 'cocktail'
+
+const bannerItems = () => bannerKind === 'event' ? events : cocktails
 
 const renderBanner = () => {
-  const cocktail = cocktails[bannerIndex]
+  const cocktail = bannerItems()[bannerIndex]
   if (!cocktail || !bannerImage || !bannerTitle || !bannerDescription) return
 
   const image = cocktail.images[bannerImageIndex]
   const hasMultipleImages = cocktail.images.length > 1
   bannerImage.src = cocktailImageSrc(image)
-  bannerImage.alt = `${cocktail.name} cocktail, photo ${bannerImageIndex + 1} of ${cocktail.images.length}`
+  bannerImage.alt = `${cocktail.name} ${bannerKind}, photo ${bannerImageIndex + 1} of ${cocktail.images.length}`
   banner?.classList.toggle('has-single-image', !hasMultipleImages)
-  if (bannerPrev) bannerPrev.hidden = cocktails.length < 2
-  if (bannerNext) bannerNext.hidden = cocktails.length < 2
+  if (bannerPrev) {
+    bannerPrev.hidden = bannerItems().length < 2
+    bannerPrev.setAttribute('aria-label', `Previous ${bannerKind}`)
+  }
+  if (bannerNext) {
+    bannerNext.hidden = bannerItems().length < 2
+    bannerNext.setAttribute('aria-label', `Next ${bannerKind}`)
+  }
+  if (bannerCategory) bannerCategory.textContent = bannerKind === 'event' ? 'Event & collaboration' : 'Signature cocktail'
   bannerTitle.textContent = cocktail.name
+  if (bannerLocation) {
+    bannerLocation.textContent = 'location' in cocktail ? cocktail.location : ''
+    bannerLocation.hidden = !bannerLocation.textContent
+  }
   bannerDescription.textContent = cocktail.description
   bannerDescription.hidden = !cocktail.description
   if (bannerEmpty) {
@@ -195,7 +240,7 @@ const renderBanner = () => {
 }
 
 const renderBannerThumbs = () => {
-  const cocktail = cocktails[bannerIndex]
+  const cocktail = bannerItems()[bannerIndex]
   if (!bannerThumbs || !cocktail) return
   if (cocktail.images.length < 2) {
     bannerThumbs.replaceChildren()
@@ -226,14 +271,16 @@ const renderBannerThumbs = () => {
 }
 
 const setBannerCocktail = (index: number) => {
-  bannerIndex = (index + cocktails.length) % cocktails.length
+  const items = bannerItems()
+  bannerIndex = (index + items.length) % items.length
   bannerImageIndex = 0
   renderBanner()
   if (bannerLayout) bannerLayout.scrollTop = 0
   if (bannerDetails) bannerDetails.scrollTop = 0
 }
 
-const openBanner = (index: number) => {
+const openBanner = (index: number, kind: 'cocktail' | 'event' = 'cocktail') => {
+  bannerKind = kind
   setBannerCocktail(index)
   if (!banner) return
   banner.hidden = false
@@ -267,6 +314,19 @@ track?.addEventListener('keydown', (event) => {
   event.preventDefault()
   const index = cocktails.findIndex((cocktail) => cocktail.id === card.dataset.id)
   if (index >= 0) openBanner(index)
+})
+
+document.querySelectorAll<HTMLElement>('[data-event-id]').forEach((card) => {
+  const openEvent = () => {
+    const index = events.findIndex((item) => item.id === card.dataset.eventId)
+    if (index >= 0) openBanner(index, 'event')
+  }
+  card.addEventListener('click', openEvent)
+  card.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    openEvent()
+  })
 })
 
 document.querySelectorAll<HTMLAnchorElement>('[data-open-banner]').forEach((link) => {

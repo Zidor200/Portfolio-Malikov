@@ -669,6 +669,12 @@ body.banner-open .site-header {
   line-height: 1.7;
 }
 
+.cocktail-banner__location {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
 .cocktail-banner__empty {
   color: var(--muted-2);
   font-size: 12px;
@@ -943,6 +949,12 @@ body.banner-open .site-header {
   min-width: 0;
   border: 1px solid var(--line);
   background: #0b0b0b;
+  cursor: pointer;
+}
+
+.event-card:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 .event-card__photo {

@@ -269,7 +269,7 @@
           </div>
 
           <div class="events__grid">
-            <article class="event-card">
+            <article class="event-card" data-event-id="british-embassy" role="button" tabindex="0" aria-label="Open British Embassy event details">
               <div class="event-card__photo event-card__photo--embassy">
                 <img src="/matrials/events/britsh.png" alt="British Embassy reception in Tunis" loading="lazy" />
               </div>
@@ -280,17 +280,17 @@
                 <p>Professional cocktail service for an institutional reception.</p>
               </div>
             </article>
-            <article class="event-card">
+            <article class="event-card" data-event-id="porsche-cayenne" role="button" tabindex="0" aria-label="Open Porsche Cayenne Electric Launch event details">
               <div class="event-card__photo">
                 <img src="/matrials/events/Porche.jpeg" alt="Malikov at the electric Porsche Cayenne launch" loading="lazy" />
               </div>
               <div class="event-card__content">
                 <p class="event-card__category">AUTOMOTIVE LAUNCH</p>
-                <h3>Electric Porsche Cayenne Launch</h3>
+                <h3>Porsche Cayenne Electric Launch</h3>
                 <p>An occasion celebrating the electric Porsche Cayenne.</p>
               </div>
             </article>
-            <article class="event-card">
+            <article class="event-card" data-event-id="torchi-food-awards" role="button" tabindex="0" aria-label="Open Torchi Food Awards 2026 event details">
               <div class="event-card__photo">
                 <img src="/matrials/events/Torchi.jpeg" alt="Malikov at the Torchi Food Awards 2026" loading="lazy" />
               </div>
@@ -426,7 +426,7 @@
           </svg>
         </button>
         <div class="cocktail-banner__panel">
-          <button class="cocktail-banner__close" type="button" data-banner-close aria-label="Close cocktail details">
+          <button class="cocktail-banner__close" type="button" data-banner-close aria-label="Close details">
             <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
               <path d="M3 3l10 10M13 3L3 13" />
             </svg>
@@ -439,8 +439,9 @@
             </div>
 
             <div class="cocktail-banner__details">
-              <p class="eyebrow">Signature cocktail</p>
+              <p class="eyebrow" data-banner-category>Signature cocktail</p>
               <h3 id="banner-title" data-banner-title></h3>
+              <p class="cocktail-banner__location" data-banner-location hidden></p>
               <p class="cocktail-banner__copy" data-banner-description></p>
               <p class="cocktail-banner__empty" data-banner-empty hidden>Cocktail details will be added soon.</p>
 
