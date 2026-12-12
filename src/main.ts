@@ -129,7 +129,7 @@ const cocktails = cocktailData.signatureCocktails
 const events = [
   {
     id: 'british-embassy',
-    name: 'British Embassy',
+    name: 'KING CHARLES III BIRTHDAY RECEPTION',
     location: 'British Embassy · Tunis',
     description: 'A diplomatic reception celebrating the birthday of King Charles III. Premium cocktail service in an international hospitality setting, with a strong focus on presentation, service and guest experience.',
     images: ['events/britsh1.jpeg', 'events/britsh2.jpeg', 'events/britsh3.jpeg'],
